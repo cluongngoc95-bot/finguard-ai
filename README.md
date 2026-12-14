@@ -1,4 +1,5 @@
 # FinGuard Governance — Hệ thống Thẩm định Tín dụng & Kiểm soát Tuân thủ Nội bộ
+https://demo-finance-guard-management-ai.streamlit.app/
 
 Ứng dụng quản trị rủi ro tín dụng & tuân thủ nội bộ xây dựng trên **Python + Streamlit**, kết hợp **Tìm kiếm lai (TF-IDF Cosine + Okapi BM25)** với **Live AI (Google Gemini / Groq)** và **Bộ máy Quy tắc Nội bộ (Offline Fallback)**.
 
