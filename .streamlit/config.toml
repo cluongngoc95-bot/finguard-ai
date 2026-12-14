@@ -1,0 +1,131 @@
+# Institutional Governance & Credit Risk Theme
+# Executive slate-navy palette with dual light/dark support and crisp borders
+
+[theme]
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "6px"
+buttonRadius = "6px"
+font = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
+baseFontSize = 14
+baseFontWeight = 400
+codeFontSize = "13px"
+headingFontSizes = ["26px", "20px", "16px", "15px", "14px", "12px"]
+headingFontWeights = [700, 600, 600, 600, 600, 500]
+metricValueFontSize = "1.6rem"
+metricValueFontWeight = 700
+linkUnderline = false
+paddingTop = "1rem"
+paddingBottom = "2.5rem"
+
+[theme.light]
+primaryColor = "#1E3A8A"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F1F5F9"
+codeBackgroundColor = "#F1F5F9"
+textColor = "#0F172A"
+linkColor = "#1E40AF"
+borderColor = "#CBD5E1"
+codeTextColor = "#1E293B"
+greenColor = "#047857"
+redColor = "#B91C1C"
+yellowColor = "#B45309"
+orangeColor = "#C2410C"
+blueColor = "#1D4ED8"
+violetColor = "#4338CA"
+grayColor = "#475569"
+chartCategoricalColors = [
+    "#1E3A8A",
+    "#0F766E",
+    "#475569",
+    "#B45309",
+    "#B91C1C",
+    "#2563EB",
+    "#64748B",
+    "#0369A1",
+]
+chartSequentialColors = [
+    "#EFF6FF",
+    "#DBEAFE",
+    "#BFDBFE",
+    "#93C5FD",
+    "#60A5FA",
+    "#3B82F6",
+    "#2563EB",
+    "#1D4ED8",
+    "#1E40AF",
+    "#1E3A8A",
+]
+dataframeBorderColor = "#CBD5E1"
+dataframeHeaderBackgroundColor = "#F1F5F9"
+dataframeHeaderTextColor = "#0F172A"
+
+[theme.dark]
+primaryColor = "#2563EB"
+backgroundColor = "#0B1120"
+secondaryBackgroundColor = "#162032"
+codeBackgroundColor = "#162032"
+textColor = "#F1F5F9"
+linkColor = "#93C5FD"
+borderColor = "#2A3950"
+codeTextColor = "#CBD5E1"
+greenColor = "#34D399"
+redColor = "#F87171"
+yellowColor = "#FBBF24"
+orangeColor = "#FB923C"
+blueColor = "#60A5FA"
+violetColor = "#818CF8"
+grayColor = "#94A3B8"
+chartCategoricalColors = [
+    "#60A5FA",
+    "#2DD4BF",
+    "#94A3B8",
+    "#FBBF24",
+    "#F87171",
+    "#38BDF8",
+    "#A5B4FC",
+    "#FB923C",
+]
+chartSequentialColors = [
+    "#0F172A",
+    "#1E293B",
+    "#1E3A8A",
+    "#1D4ED8",
+    "#2563EB",
+    "#3B82F6",
+    "#60A5FA",
+    "#93C5FD",
+    "#BFDBFE",
+    "#EFF6FF",
+]
+dataframeBorderColor = "#2A3950"
+dataframeHeaderBackgroundColor = "#162032"
+dataframeHeaderTextColor = "#F1F5F9"
+
+[theme.sidebar]
+paddingTop = "0.75rem"
+paddingBottom = "1.5rem"
+
+[theme.light.sidebar]
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#E2E8F0"
+codeBackgroundColor = "#E2E8F0"
+textColor = "#0F172A"
+borderColor = "#CBD5E1"
+primaryColor = "#1E3A8A"
+linkColor = "#1E40AF"
+dataframeHeaderBackgroundColor = "#E2E8F0"
+dataframeBorderColor = "#CBD5E1"
+
+[theme.dark.sidebar]
+backgroundColor = "#0F172A"
+secondaryBackgroundColor = "#1E293B"
+codeBackgroundColor = "#1E293B"
+textColor = "#F1F5F9"
+borderColor = "#2A3950"
+primaryColor = "#2563EB"
+linkColor = "#93C5FD"
+dataframeHeaderBackgroundColor = "#1E293B"
+dataframeBorderColor = "#2A3950"

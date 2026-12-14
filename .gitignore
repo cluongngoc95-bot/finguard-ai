@@ -1,0 +1,23 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.log
+.DS_Store
+
+# Local workspace / IDE / desktop helpers
+.agents/
+.aws/
+.codex/
+run.desktop
+
+# Auto-generated binary sample Excel (recreated at startup by ensure_sample_excel_on_disk)
+# Ignoring *.xlsx avoids Hugging Face Spaces binary-push / Git LFS rejection
+data/*.xlsx
