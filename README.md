@@ -1,14 +1,3 @@
----
-title: FinGuard Governance AI
-emoji: 🏦
-colorFrom: blue
-colorTo: indigo
-sdk: docker
-app_port: 7860
-pinned: false
-short_description: Hệ thống Thẩm định Tín dụng & Kiểm soát Tuân thủ AI
----
-
 # FinGuard Governance — Hệ thống Thẩm định Tín dụng & Kiểm soát Tuân thủ Nội bộ
 
 Ứng dụng quản trị rủi ro tín dụng & tuân thủ nội bộ xây dựng trên **Python + Streamlit**, kết hợp **Tìm kiếm lai (TF-IDF Cosine + Okapi BM25)** với **Live AI (Google Gemini / Groq)** và **Bộ máy Quy tắc Nội bộ (Offline Fallback)**.
@@ -23,41 +12,20 @@ short_description: Hệ thống Thẩm định Tín dụng & Kiểm soát Tuân 
 
 ---
 
-## Triển khai lên Hugging Face Spaces (Docker SDK — Free 2 vCPU / 16 GB RAM)
+## Triển khai miễn phí lên Streamlit Community Cloud
 
-### Bước 1: Tạo Space mới trên Hugging Face
-1. Đăng nhập [Hugging Face Spaces](https://huggingface.co/spaces) → bấm **New Space**.
-2. Điền thông tin:
-   - **Space name:** `finguard-ai` (hoặc tên tùy chọn)
-   - **Select the Space SDK:** chọn **Docker** → chọn mẫu **Blank**
-   - **Space hardware:** `CPU basic · 2 vCPU · 16 GB · FREE`
-   - **Visibility:** chọn **Public** hoặc **Private** tùy nhu cầu
-3. Bấm **Create Space**.
-
-### Bước 2: Cấu hình API Key (Tùy chọn — không có vẫn chạy được chế độ Offline)
-1. Trong trang Space vừa tạo, vào tab **Settings** → mục **Variables and secrets**.
-2. Bấm **New secret** và thêm **một trong hai** khóa:
-   - `GEMINI_API_KEY` = `<khóa Google AI Studio của bạn>`
-   - hoặc `GROQ_API_KEY` = `<khóa Groq gsk_... của bạn>`
-
-### Bước 3: Đẩy mã nguồn từ máy lên Hugging Face Space
-Tạo một **User Access Token** có quyền **Write** tại `https://huggingface.co/settings/tokens`, sau đó chạy tại thư mục dự án:
-
-```bash
-# 1. Trỏ remote tới Space mới tạo (thay <HF_USERNAME> và <SPACE_NAME>)
-git remote add space https://huggingface.co/spaces/<HF_USERNAME>/<SPACE_NAME>
-
-# 2. Đẩy mã nguồn lên Space (ghi đè README mẫu ban đầu của Space trống)
-git push -u --force space main
-```
-
-> Khi Git hỏi tài khoản: **Username** là tên tài khoản Hugging Face của bạn, **Password** là **Access Token (`hf_...`)** vừa tạo.
-
-### Bước 4: Truy cập bản Full-screen chuyên nghiệp
-- Xem trạng thái build tại tab **Logs** của Space (~1–2 phút).
-- Khi hiện huy hiệu **Running**:
-  - Link nhúng trên Hugging Face: `https://huggingface.co/spaces/<HF_USERNAME>/<SPACE_NAME>`
-  - **Link Web độc lập Full-screen (không viền Hugging Face):** `https://<hf-username>-<space-name>.hf.space`
+1. Đẩy mã nguồn lên GitHub repository (`main` branch).
+2. Truy cập [share.streamlit.io](https://share.streamlit.io) (đăng nhập bằng tài khoản GitHub) → bấm **Create app**:
+   - **Repository:** `cluongngoc95-bot/finguard-ai`
+   - **Branch:** `main`
+   - **Main file path:** `app.py`
+3. *(Tùy chọn)* Mở **Advanced settings...** → ô **Secrets**, thêm một trong hai khóa API theo định dạng TOML (nếu để trống ứng dụng vẫn chạy đầy đủ ở **Chế độ Quy tắc Nội bộ Offline**):
+   ```toml
+   GEMINI_API_KEY = "AIza..."
+   # hoặc:
+   # GROQ_API_KEY = "gsk_..."
+   ```
+4. Bấm **Deploy!**.
 
 ---
 

@@ -65,6 +65,22 @@ def resolve_live_credentials(custom_key: str) -> tuple[str, Literal["gemini", "g
         prov: Literal["gemini", "groq"] = "groq" if typed.startswith("gsk_") else "gemini"
         return typed, prov, "Khóa nhập trực tiếp"
 
+    try:
+        import streamlit as st
+
+        for sec_name, default_prov in (
+            ("GEMINI_API_KEY", "gemini"),
+            ("GOOGLE_API_KEY", "gemini"),
+            ("GROQ_API_KEY", "groq"),
+        ):
+            raw_sec = st.secrets.get(sec_name, "")
+            sec_val = str(raw_sec).strip() if raw_sec is not None else ""
+            if not _is_placeholder_key(sec_val):
+                detected_sec: Literal["gemini", "groq"] = "groq" if sec_val.startswith("gsk_") else default_prov  # type: ignore[assignment]
+                return sec_val, detected_sec, "Streamlit Secrets"
+    except Exception:
+        pass
+
     for env_name, default_prov in (
         ("GEMINI_API_KEY", "gemini"),
         ("GOOGLE_API_KEY", "gemini"),
